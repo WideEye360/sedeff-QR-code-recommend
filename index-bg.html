@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ресторант</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
+    url("background-image.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+
+    .container {
+      width: 100%;
+      max-width: 400px;
+      padding: 24px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px 20px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .view-button {
+      color: white;
+      background: #111827;
+    }
+
+    .share-button {
+      color: #111827;
+      background: white;
+      border: 1px solid #d1d5db;
+    }
+.google-button {
+  color: white;
+  background: #4285F4;
+}
+
+    button:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div class="buttons">
+
+      <button class="google-button" onclick="rateUs()">
+        ⭐ Остави оценка в Google
+      </button>
+
+      <button class="share-button" onclick="shareRestaurant()">
+        Препоръчай на приятел
+      </button>
+
+      <button class="view-button" onclick="viewRestaurant()">
+        Посети ни онлайн
+      </button>
+
+      
+
+    </div>
+  </div>
+
+  <script>
+    function viewRestaurant() {
+      // Replace this with your restaurant URL
+      window.open("https://maps.app.goo.gl/eZJ9j9Avx7z8Bi4U8");
+    }
+const restaurantUrl = "https://maps.app.goo.gl/eZJ9j9Avx7z8Bi4U8";
+
+   async function shareRestaurant() {
+  const shareData = {
+    title: "Виж този езиков център!",
+    text: "Мисля си, че може да ти хареса.",
+    url: restaurantUrl
+  };
+
+  // Mobile/tablet: use native sharing
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+    } catch (error) {
+      // User cancelled sharing — do nothing.
+      console.log("Sharing cancelled");
+    }
+  } 
+  
+  // Desktop: copy link to clipboard
+  else {
+    try {
+      await navigator.clipboard.writeText(restaurantUrl);
+      alert("Линкът е копиран!");
+    } catch (error) {
+      alert("Copy this link to share: " + restaurantUrl);
+    }
+  }
+}
+function rateUs() {
+  window.open(
+    "https://search.google.com/local/writereview?placeid=ChIJgS3vu3qFqkARfhDqM4lZTkg",
+    "_blank"
+  );
+}
+  </script>
+
+</body>
+</html>

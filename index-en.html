@@ -106,8 +106,8 @@ const restaurantUrl = "https://maps.app.goo.gl/eZJ9j9Avx7z8Bi4U8";
 
    async function shareRestaurant() {
   const shareData = {
-    title: "Check out this restaurant!",
-    text: "I found this restaurant and thought you might like it.",
+    title: "Check out this learning centre!",
+    text: "I found this earning centre and thought you might like it.",
     url: restaurantUrl
   };
 
@@ -125,7 +125,7 @@ const restaurantUrl = "https://maps.app.goo.gl/eZJ9j9Avx7z8Bi4U8";
   else {
     try {
       await navigator.clipboard.writeText(restaurantUrl);
-      alert("Restaurant link copied to clipboard!");
+      alert("Link copied to clipboard!");
     } catch (error) {
       alert("Copy this link to share: " + restaurantUrl);
     }
